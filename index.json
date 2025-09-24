@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Dieta y Entrenamiento Personalizado | IA</title>
+    <meta name="description" content="Obtén tu plan de dieta y entrenamiento personalizado por IA en minutos. Basado en tus objetivos, estilo de vida y preferencias.">
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .form-step {
+            display: none;
+        }
+        .form-step.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        input:checked + .radio-card {
+            border-color: #16a34a;
+            box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2);
+        }
+        .sticky-cta {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-gray-900 to-gray-800 text-white py-20 md:py-32 overflow-hidden">
+        <div class="absolute inset-0 opacity-20" style="background-image: url('http://static.photos/black/1200x630/10'); background-size: cover;"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-4xl mx-auto text-center" data-aos="fade-up">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                    Tu plan de dieta y entrenamiento personalizado en minutos
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto">
+                    Nuestra IA recopila tu información, analiza tus objetivos y crea un plan perfecto para ti.
+                </p>
+                <a href="#form-section" class="inline-block bg-green-600 hover:bg-green-700 text-white font-semibold px-8 py-4 rounded-lg transition duration-300 transform hover:scale-105 shadow-lg">
+                    Empieza ahora
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">Por qué elegir nuestro servicio</h2>
+                <p class="text-gray-600">Diseñado para darte los mejores resultados basados en ciencia y datos</p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-8" data-aos="fade-up" data-aos-delay="100">
+                <div class="bg-gray-50 p-6 rounded-xl text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="target" class="text-green-600 w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">100% Personalizado</h3>
+                    <p class="text-gray-600">Adaptado a tus objetivos, preferencias y estilo de vida.</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-xl text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="zap" class="text-green-600 w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Entrega inmediata</h3>
+                    <p class="text-gray-600">Recibe tu plan completo en minutos tras completar el formulario.</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-xl text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="activity" class="text-green-600 w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Basado en ciencia</h3>
+                    <p class="text-gray-600">Algoritmos avanzados que analizan múltiples variables.</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-xl text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="lock" class="text-green-600 w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Seguro y confidencial</h3>
+                    <p class="text-gray-600">Tus datos están protegidos y nunca se comparten.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">Cómo funciona</h2>
+                <p class="text-gray-600">Solo necesitas seguir estos 3 simples pasos</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-20 h-20 bg-green-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mb-4">1</div>
+                    <h3 class="text-xl font-semibold mb-2">Completa el formulario</h3>
+                    <p class="text-gray-600">Responde preguntas detalladas sobre tus objetivos, estilo de vida y preferencias.</p>
+                </div>
+                
+                <div class="flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-20 h-20 bg-green-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mb-4">2</div>
+                    <h3 class="text-xl font-semibold mb-2">IA analiza tus datos</h3>
+                    <p class="text-gray-600">Nuestro algoritmo procesa tu información para crear el plan perfecto.</p>
+                </div>
+                
+                <div class="flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-20 h-20 bg-green-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mb-4">3</div>
+                    <h3 class="text-xl font-semibold mb-2">Recibe tu plan</h3>
+                    <p class="text-gray-600">Descarga tu plan completo en PDF con dieta y entrenamiento personalizados.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section id="form-section" class="py-16 bg-white">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">Crea tu plan personalizado</h2>
+                <p class="text-gray-600">Cuanto más detallada sea tu información, más preciso será tu plan.</p>
+            </div>
+            
+            <form id="personalization-form" class="bg-white rounded-xl shadow-lg p-6 md:p-8" data-aos="fade-up" data-aos-delay="100">
+                <!-- Progress Bar -->
+                <div class="mb-8">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-sm font-medium text-gray-700">Progreso</span>
+                        <span class="text-sm font-medium text-gray-700"><span id="current-step">1</span>/5</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                        <div id="progress-bar" class="bg-green-600 h-2.5 rounded-full" style="width: 20%"></div>
+                    </div>
+                </div>
+                
+                <!-- Step 1: Personal Info -->
+                <div class="form-step active" id="step-1">
+                    <h3 class="text-xl font-semibold mb-6 text-gray-800">Información personal</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nombre completo</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 transition">
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 transition">
+                        </div>
+                        
+                        <div>
+                            <label for="age" class="block text-sm font-medium text-gray-700 mb-1">Edad</label>
+                            <input type="number" id="age" name="age" min="16" max="99" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 transition">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Sexo</label>
+                            <div class="flex space-x-4">
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="gender" value="male" class="h-4 w-4 text-green-600 focus:ring-green-500" checked>
+                                    <span class="ml-2 text-gray-700">Hombre</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="gender" value="female" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span class="ml-2 text-gray-700">Mujer</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="height" class="block text-sm font-medium text-gray-700 mb-1">Altura (cm)</label>
+                            <input type="number" id="height" name="height" min="140" max="220" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 transition">
+                        </div>
+                        
+                        <div>
+                            <label for="weight" class="block text-sm font-medium text-gray-700 mb-1">Peso actual (kg)</label>
+                            <input type="number" id="weight" name="weight" min="40" max="200" step="0.1" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 transition">
+                        </div>
+                        
+                        <div>
+                            <label for="target-weight" class="block text-sm font-medium text-gray-700 mb-1">Peso objetivo (kg)</label>
+                            <input type="number" id="target-weight" name="target-weight" min="40" max="200" step="0.1" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 transition">
+                        </div>
+                        
+                        <div>
+                            <label for="timeframe" class="block text-sm font-medium text-gray-700 mb-1">Tiempo para alcanzar objetivo (semanas)</label>
+                            <input type="number" id="timeframe" name="timeframe" min="4" max="52" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 transition">
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between mt-8">
+                        <button type="button" class="px-6 py-3 text-gray-600 font-medium rounded-lg" disabled>Anterior</button>
+                        <button type="button" onclick="nextStep(1, 2)" class="bg-green-600 hover:bg-green-700 text-white font-medium px-6 py-3 rounded-lg transition">Siguiente</button>
+                    </div>
+                </div>
+                
+                <!-- Step 2: Activity Level -->
+                <div class="form-step" id="step-2">
+                    <h3 class="text-xl font-semibold mb-6 text-gray-800">Nivel de actividad y objetivos</h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-3">Nivel de actividad física</label>
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <label class="radio-card">
+                                    <input type="radio" name="activity-level" value="sedentary" class="hidden">
+                                    <div class="p-4 border border-gray-200 rounded-lg hover:border-green-300 transition cursor-pointer">
+                                        <h4 class="font-medium mb-1">Sedentario</h4>
+                                        <p class="text-sm text-gray-600">Poco o ningún ejercicio</p>
+                                    </div>
+                                </label>
+                                
+                                <label class="radio-card">
+                                    <input type="radio" name="activity-level" value="moderate" class="hidden" checked>
+                                    <div class="p-4 border border-gray-200 rounded-lg hover:border-green-300 transition cursor-pointer">
+                                        <h4 class="font-medium mb-1">Moderado</h4>
+                                        <p class="text-sm text-gray-600">Ejercicio ligero 1-3 días/semana</p>
+                                    </div>
+                                </label>
+                                
+                                <label class="radio-card">
+                                    <input type="radio" name="activity-level" value="active" class="hidden">
+                                    <div class="p-4 border border-gray-200 rounded-lg hover:border-green-300 transition cursor-pointer">
+                                        <h4 class="font-medium mb-1">Activo</h4>
+                                        <p class="text-sm text-gray-600">Ejercicio intenso 3-5 días/semana</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-3">Objetivo principal</label>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <label class="radio-card">
+                                    <input type="radio" name="primary-goal" value="weight-loss" class="hidden" checked>
+                                    <div class="p-4 border border-gray-200 rounded-lg hover:border-green-300 transition cursor-pointer">
+                                        <h4 class="font-medium mb-1">Perder grasa</h4>
+                                        <p class="text-sm text-gray-600">Reducir porcentaje de grasa corporal</p>
+                                    </div>
+                                </label>
+                                
+                                <label class="radio-card">
+                                    <input type="radio" name="primary-goal" value="muscle-gain" class="hidden">
+                                    <div class="p-4 border border-gray-200 rounded-lg hover:border-green-300 transition cursor-pointer">
+                                        <h4 class="font-medium mb-1">Ganar músculo</h4>
+                                        <p class="text-sm text-gray-600">Aumentar masa muscular</p>
+                                    </div>
+                                </label>
+                                
+                                <label class="radio-card">
+                                    <input type="radio" name="primary-goal" value="toning" class="hidden">
+                                    <div class="p-4 border border-gray-200 rounded-lg hover:border-green-300 transition cursor-pointer">
+                                        <h4 class="font-medium mb-1">Tonificar</h4>
+                                        <p class="text-sm text-gray-600">Definir músculos sin volumen excesivo</p>
+                                    </div>
+                                </label>
+                                
+                                <label class="radio-card">
+                                    <input type="radio" name="primary-goal" value="maintenance" class="hidden">
+                                    <div class="p-4 border border-gray-200 rounded-lg hover:border-green-300 transition cursor-pointer">
+                                        <h4 class="font-medium mb-1">Mantenimiento</h4>
+                                        <p class="text-sm text-gray-600">Mantener peso y condición actual</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-3">Objetivo secundario</label>
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <label class="radio-card">
+                                    <input type="radio" name="secondary-goal" value="energy" class="hidden" checked>
+                                    <div class="p-4 border border-gray-200 rounded-lg hover:border-green-300 transition cursor-pointer">
+                                        <h4 class="font-medium mb-1">Más energía</h4>
+                                    </div>
+                                </label>
+                                
+                                <label class="radio-card">
+                                    <input type="radio" name="secondary-goal" value="sleep" class="hidden">
+                                    <div class="p-4 border border-gray-200 rounded-lg hover:border-green-300 transition cursor-pointer">
+                                        <h4 class="font-medium mb-1">Mejor sueño</h4>
+                                    </div>
+                                </label>
+                                
+                                <label class="radio-card">
+                                    <input type="radio" name="secondary-goal" value="performance" class="hidden">
+                                    <div class="p-4 border border-gray-200 rounded-lg hover:border-green-300 transition cursor-pointer">
+                                        <h4 class="font-medium mb-1">Rendimiento</h4>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between mt-8">
+                        <button type="button" onclick="prevStep(2, 1)" class="px-6 py-3 text-gray-600 font-medium rounded-lg hover:bg-gray-100 transition">Anterior</button>
+                        <button type="button" onclick="nextStep(2, 3)" class="bg-green-600 hover:bg-green-700 text-white font-medium px-6 py-3 rounded-lg transition">Siguiente</button>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Training Preferences -->
+                <div class="form-step" id="step-3">
+                    <h3 class="text-xl font-semibold mb-6 text-gray-800">Preferencias de entrenamiento</h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-3">Días disponibles para entrenar</label>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="training-days" value="monday" class="h-4 w-4 text-green-600 focus:ring-green-500 rounded">
+                                    <span class="ml-2 text-gray-700">Lunes</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="training-days" value="tuesday" class="h-4 w-4 text-green-600 focus:ring-green-500 rounded">
+                                    <span class="ml-2 text-gray-700">Martes</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="training-days" value="wednesday" class="h-4 w-4 text-green-600 focus:ring-green-500 rounded">
+                                    <span class="ml-2 text-gray-700">Miércoles</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="training-days" value="thursday" class="h-4 w-4 text-green-600 focus:ring-green-500 rounded">
+                                    <span class="ml-2 text-gray-700">Jueves</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="training-days" value="friday" class="h-4 w-4 text-green-600 focus:ring-green-500 rounded">
+                                    <span class="ml-2 text-gray-700">Viernes</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="training-days" value="saturday" class="h-4 w-4 text-green-600 focus:ring-green-500 rounded">
+                                    <span class="ml-2 text-gray-700">Sábado</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="training-days" value="sunday" class="h-4 w-4 text-green-600 focus:ring-green-500 rounded">
+                                    <span class="ml-2 text-gray-700">Domingo</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-3">Tipo de entrenamiento preferido</label>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <label class="radio-card">
+                                    <input type="radio" name="training-type" value="strength" class="hidden" checked>
+                                    <div class="p-4 border border-gray-200 rounded-lg hover:border-green-300 transition cursor-pointer">
+                                        <h4 class="font-medium mb-1">Fuerza</h4>
+                                        <p class="text-sm text-gray-600">Levantamiento de pesas, máquinas</p>
+                                    </div>
+                                </label>
+                                
+                                <label class="radio-card">
+                                    <input type="radio" name="training-type" value="cardio" class="hidden">
+                                    <div class="p-4 border border-gray-200 rounded-lg hover:border-green-300 transition cursor-pointer">
+                                        <h4 class="font-medium mb-1">Cardio</h4>
+                                        <p class="text-sm text-gray-600">Correr, bicicleta, elíptica</p>
+                                    </div>
+                                </label>
+                                
+                                <label class="radio-card">
+                                    <input type="radio" name="training-type" value="mixed" class="hidden">
+                                    <div class="p-4 border border-gray-200 rounded-lg hover:border-green-300 transition cursor-pointer">
+                                        <h4 class="font-medium mb-1">Mixto</h4>
+                                        <p class="text-sm text-gray-600">Combinación de fuerza y cardio</p>
+                                    </div>
+                                </label>
+                                
+                                <label class="radio-card">
+                                    <input type="radio" name="training-type" value="functional" class="hidden">
+                                    <div class="p-4 border border-gray-200 rounded-lg hover:border-green-300 transition cursor-pointer">
+                                        <h4 class="font-medium mb-1">Funcional</h4>
+                                        <p class="text-sm text-gray-600">Ejercicios con peso corporal, TRX</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-3">Acceso a equipamiento</label>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <label class="radio-card">
+                                    <input type="radio" name="equipment" value="full-gym" class="hidden" checked>
+                                    <div class="p-4 border border-gray-200 rounded-lg hover:border-green-300 transition cursor-pointer">
+                                        <h4 class="font-medium mb-1">Gimnasio completo</h4>
+                                        <p class="text-sm text-gray-600">Acceso a todas las máquinas y pesas</p>
+                                    </div>
+                                </label>
+                                
+                                <label class="radio-card">
+                                    <input type="radio" name="equipment" value="dumbbells" class="hidden">
+                                    <div class="p-4 border border-gray-200 rounded-lg hover:border-green-300 transition cursor-pointer">
+                                        <h4 class="font-medium mb-1">Mancuernas</h4>
+                                        <p class="text-sm text-gray-600">Set básico de mancuernas en casa</p>
+                                    </div>
+                                </label>
+                                
+                                <label class="radio-card">
+                                    <input type="radio" name="equipment" value="bands" class="hidden">
+                                    <div class="p-4 border border-gray-200 rounded-lg hover:border-green-300 transition cursor-pointer">
+                                        <h4 class="font-medium mb-1">Bandas de resistencia</h4>
+                                        <p class="text-sm text-gray-600">Bandas elásticas para entrenamiento</p>
+                                    </div>
+                                </label>
+                                
+                                <label class="radio-card">
+                                    <input type="radio" name="equipment" value="bodyweight" class="hidden">
+                                    <div class="p-4 border border-gray-200 rounded-lg hover:border-green-300 transition cursor-pointer">
+                                        <h4 class="font-medium mb-1">Solo peso corporal</h4>
+                                        <p class="text-sm text-gray-600">Sin equipamiento adicional</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="training-time" class="block text-sm font-medium text-gray-700 mb-1">Tiempo disponible por sesión (minutos)</label>
+                            <input type="number" id="training-time" name="training-time" min="20" max="120" value="45" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 transition">
+                        </div>
+                        
+                        <div>
+                            <label for="experience" class="block text-sm font-medium text-gray-700 mb-1">Experiencia previa en entrenamiento</label>
+                            <select id="experience" name="experience" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 transition">
+                                <option value="beginner">Principiante (0-6 meses)</option>
+                                <option value="intermediate" selected>Intermedio (6 meses - 2 años)</option>
+                                <option value="advanced">Avanzado (más de 2 años)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between mt-8">
+                        <button type="button" onclick="prevStep(3, 2)" class="px-6 py-3 text-gray-600 font-medium rounded-lg hover:bg-gray-100 transition">Anterior</button>
+                        <button type="button" onclick="nextStep(3, 4)" class="bg-green-600 hover:bg-green-700 text-white font-medium px-6 py-3 rounded-lg transition">Siguiente</button>
+                    </div>
+                </div>
+                
+                <!-- Step 4: Nutrition Preferences -->
+                <div class="form-step" id="step-4">
+                    <h3 class="text-xl font-semibold mb-6 text-gray-800">Preferencias nutricionales</h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-3">Dieta principal</label>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <label class="radio-card">
+                                    <input type="radio" name="diet" value="omnivore" class="hidden" checked>
+                                    <div class="p-4 border border-gray-200 rounded-lg hover:border-green-300 transition cursor-pointer">
+                                        <h4 class="font-medium mb-1">Omnívoro</h4>
+                                        <p class="text-sm text-gray-600">Carne, pescado, lácteos, vegetales</p>
+                                    </div>
+                                </label>
+                                
+                                <label class="radio-card">
+                                    <input type="radio" name="diet" value="vegetarian" class="hidden">
+                                    <div class="p-4 border border-gray-200 rounded-lg hover:border-green-300 transition cursor-pointer">
+                                        <h4 class="font-medium mb-1">Vegetariano</h4>
+                                        <p class="text-sm text-gray-600">Lácteos y huevos, sin carne</p>
+                                    </div>
+                                </label>
+                                
+                                <label class="radio-card">
+                                    <input type="radio" name="diet" value="vegan" class="hidden">
+                                    <div class="p-4 border border-gray-200 rounded-lg hover:border-green-300 transition cursor-pointer">
+                                        <h4 class="font-medium mb-1">Vegano</h4>
+                                        <p class="text-sm text-gray-600">Solo alimentos de origen vegetal</p>
+                                    </div>
+                                </label>
+                                
+                                <label class="radio-card">
+                                    <input type="radio" name="diet" value="keto" class="hidden">
+                                    <div class="p-4 border border-gray-200 rounded-lg hover:border-green-300 transition cursor-pointer">
+                                        <h4 class="font-medium mb-1">Keto</h4>
+                                        <p class="text-sm text-gray-600">Alta en grasas, baja en carbohidratos</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-3">Alergias e intolerancias</label>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="allergies" value="gluten" class="h-4 w-4 text-green-600 focus:ring-green-500 rounded">
+                                    <span class="ml-2 text-gray-700">Gluten</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="allergies" value="lactose" class="h-4 w-4 text-green-600 focus:ring-green-500 rounded">
+                                    <span class="ml-2 text-gray-700">Lactosa</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="allergies" value="nuts" class="h-4 w-4 text-green-600 focus:ring-green-500 rounded">
+                                    <span class="ml-2 text-gray-700">Frutos secos</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="allergies" value="seafood" class="h-4 w-4 text-green-600 focus:ring-green-500 rounded">
+                                    <span class="ml-2 text-gray-700">Mariscos</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="allergies" value="eggs" class="h-4 w-4 text-green-600 focus:ring-green-500 rounded">
+                                    <span class="ml-2 text-gray-700">Huevos</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="allergies" value="soy" class="h-4 w-4 text-green-600 focus:ring-green-500 rounded">
+                                    <span class="ml-2 text-gray-700">Soja</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="meals-per-day" class="block text-sm font-medium text-gray-700 mb-1">Comidas preferidas al día</label>
+                            <select id="meals-per-day" name="meals-per-day" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 transition">
+                                <option value="3">3 comidas</option>
+                                <option value="4" selected>4 comidas</option>
+                                <option value="5">5 comidas</option>
+                                <option value="6">6 comidas</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="food-dislikes" class="block text-sm font-medium text-gray-700 mb-1">Alimentos que no te gustan (opcional)</label>
+                            <input type="text" id="food-dislikes" name="food-dislikes" placeholder="Ej: brócoli, pescado, etc." class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 transition">
+                        </div>
+                        
+                        <div>
+                            <label for="supplements" class="block text-sm font-medium text-gray-700 mb-1">Suplementos que consumes (opcional)</label>
+                            <input type="text" id="supplements" name="supplements" placeholder="Ej: proteína, creatina, etc." class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 transition">
+                        </div>
+                        
+                        <div>
+                            <label for="medical-conditions" class="block text-sm font-medium text-gray-700 mb-1">Condiciones médicas relevantes (opcional)</label>
+                            <textarea id="medical-conditions" name="medical-conditions" rows="2" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 transition"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between mt-8">
+                        <button type="button" onclick="prevStep(4, 3)" class="px-6 py-3 text-gray-600 font-medium rounded-lg hover:bg-gray-100 transition">Anterior</button>
+                        <button type="button" onclick="nextStep(4, 5)" class="bg-green-600 hover:bg-green-700 text-white font-medium px-6 py-3 rounded-lg transition">Siguiente</button>
+                    </div>
+                </div>
+                
+                <!-- Step 5: Lifestyle & Final -->
+                <div class="form-step" id="step-5">
+                    <h3 class="text-xl font-semibold mb-6 text-gray-800">Estilo de vida y detalles finales</h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label for="sleep-hours" class="block text-sm font-medium text-gray-700 mb-1">Horas de sueño promedio</label>
+                            <select id="sleep-hours" name="sleep-hours" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 transition">
+                                <option value="less-6">Menos de 6 horas</option>
+                                <option value="6-7">6-7 horas</option>
+                                <option value="7-8" selected>7-8 horas</option>
+                                <option value="more-8">Más de 8 horas</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-3">Nivel de estrés</label>
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <label class="radio-card">
+                                    <input type="radio" name="stress-level" value="low" class="hidden">
+                                    <div class="p-4 border border-gray-200 rounded-lg hover:border-green-300 transition cursor-pointer">
+                                        <h4 class="font-medium mb-1">Bajo</h4>
+                                    </div>
+                                </label>
+                                
+                                <label class="radio-card">
+                                    <input type="radio" name="stress-level" value="medium" class="hidden" checked>
+                                    <div class="p-4 border border-gray-200 rounded-lg hover:border-green-300 transition cursor-pointer">
+                                        <h4 class="font-medium mb-1">Medio</h4>
+                                    </div>
+                                </label>
+                                
+                                <label class="radio-card">
+                                    <input type="radio" name="stress-level" value="high" class="hidden">
+                                    <div class="p-4 border border-gray-200 rounded-lg hover:border-green-300 transition cursor-pointer">
+                                        <h4 class="font-medium mb-1">Alto</h4>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="additional-info" class="block text-sm font-medium text-gray-700 mb-1">Información adicional (opcional)</label>
+                            <textarea id="additional-info" name="additional-info" rows="4" placeholder="Cualquier otro detalle que quieras compartir para personalizar tu plan..." class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 transition"></textarea>
+                        </div>
+                        
+                        <div class="bg-green-50 border border-green-200 rounded-lg p-6">
+                            <h4 class="font-semibold text-green-800 mb-3">¡Estás a punto de recibir tu plan personalizado!</h4>
+                            <p class="text-green-700 mb-4">Por solo <span class="font-bold">$29.99</span>, recibirás:</p>
+                            <ul class="space-y-2 text-green-700">
+                                <li class="flex items-start">
+                                    <i data-feather="check" class="text-green-600 w-4 h-4 mr-2 mt-0.5"></i>
+                                    <span>Plan de alimentación detallado para 4 semanas</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-feather="check" class="text-green-600 w-4 h-4 mr-2 mt-0.5"></i>
+                                    <span>Rutina de entrenamiento personalizada</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-feather="check" class="text-green-600 w-4 h-4 mr-2 mt-0.5"></i>
+                                    <span>Recomendaciones específicas para tus objetivos</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-feather="check" class="text-green-600 w-4 h-4 mr-2 mt-0.5"></i>
+                                    <span>PDF descargable con todo incluido</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <input type="checkbox" id="terms" name="terms" required class="mt-1 h-4 w-4 text-green-600 focus:ring-green-500 rounded">
+                            <label for="terms" class="ml-2 block text-sm text-gray-700">
+                                Acepto los <a href="#" class="text-green-600 hover:underline">Términos de Servicio</a> y la <a href="#" class="text-green-600 hover:underline">Política de Privacidad</a>. Entiendo que mi plan será generado por IA basado en la información proporcionada.
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between mt-8">
+                        <button type="button" onclick="prevStep(5, 4)" class="px-6 py-3 text-gray-600 font-medium rounded-lg hover:bg-gray-100 transition">Anterior</button>
+                        <button type="submit" class="bg-green-600 hover:bg-green-700 text-white font-medium px-8 py-3 rounded-lg transition transform hover:scale-105 shadow-lg">
+                            Generar mi plan ahora
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="py-16 bg-gray-900 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <div class="max-w-3xl mx-auto" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-6">¿Necesitas ayuda para decidirte?</h2>
+                <p class="text-xl text-gray-300 mb-8">Habla con uno de nuestros especialistas en nutrición y entrenamiento para resolver tus dudas.</p>
+                <a href="#" class="inline-block bg-white hover:bg-gray-100 text-gray-900 font-semibold px-8 py-3 rounded-lg transition duration-300 transform hover:scale-105 shadow-lg">
+                    Agenda una llamada gratuita
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="py-12 bg-green-600 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-2xl md:text-3xl font-bold mb-4">Empieza hoy mismo y recibe tu plan personalizado en minutos</h2>
+                <a href="#form-section" class="inline-block bg-white hover:bg-gray-100 text-green-700 font-semibold px-8 py-3 rounded-lg transition duration-300 transform hover:scale-105 shadow-lg">
+                    Crear mi plan ahora
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <p class="text-sm">© 2025 FitAI Plan. Todos los derechos reservados.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="politica-privacidad.html" class="text-gray-400 hover:text-white transition">Política de Privacidad</a>
+                    <a href="terminos-servicio.html" class="text-gray-400 hover:text-white transition">Términos de Servicio</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">Contacto</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky CTA for mobile -->
+    <div class="sticky-cta md:hidden">
+        <a href="#form-section" class="bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-3 rounded-full shadow-lg flex items-center transition transform hover:scale-110">
+            <i data-feather="edit" class="w-5 h-5 mr-2"></i>
+            <span>Empieza ahora</span>
+        </a>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl p-8 max-w-md mx-4 text-center">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i data-feather="check" class="text-green-600 w-8 h-8"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-2">¡Gracias!</h3>
+            <p class="text-gray-600 mb-6">Tu plan está siendo generado. Revisa tu correo en los próximos minutos.</p>
+            <button onclick="closeModal()" class="bg-green-600 hover:bg-green-700 text-white font-medium px-6 py-2 rounded-lg transition">
+                Entendido
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Form navigation
+        function nextStep(current, next) {
+            document.getElementById(`step-${current}`).classList.remove('active');
+            document.getElementById(`step-${next}`).classList.add('active');
+            document.getElementById('current-step').textContent = next;
+            document.getElementById('progress-bar').style.width = `${(next-1)*25}%`;
+            window.scrollTo({ top: document.getElementById('form-section').offsetTop - 100, behavior: 'smooth' });
+        }
+        
+        function prevStep(current, prev) {
+            document.getElementById(`step-${current}`).classList.remove('active');
+            document.getElementById(`step-${prev}`).classList.add('active');
+            document.getElementById('current-step').textContent = prev;
+            document.getElementById('progress-bar').style.width = `${(prev-1)*25}%`;
+            window.scrollTo({ top: document.getElementById('form-section').offsetTop - 100, behavior: 'smooth' });
+        }
+        
+        // Form submission
+        document.getElementById('personalization-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Here you would normally send the form data to your server
+            // For demo purposes, we'll just show the success modal
+            document.getElementById('success-modal').classList.remove('hidden');
+        });
+        
+        function closeModal() {
+            document.getElementById('success-modal').classList.add('hidden');
+        }
+        
+        // Radio card selection
+        document.querySelectorAll('.radio-card input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.querySelectorAll('.radio-card').forEach(card => {
+                    card.classList.remove('border-green-500', 'shadow-green');
+                });
+                if (this.checked) {
+                    this.closest('.radio-card').classList.add('border-green-500', 'shadow-green');
+                }
+            });
+        });
+        
+        // Initialize AOS and Feather Icons
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+            feather.replace();
+        });
+    </script>
+</body>
+</html>
